@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavithran Dayanithi | Automation Engineer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Outfit:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="mech-logo">
+            <div class="logo-gear">
+                <ion-icon name="settings-outline"></ion-icon>
+            </div>
+            <span class="logo-text">DP</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="profile-container">
+                    <div class="glow-ring"></div>
+                    <!-- User Profile Image -->
+                    <img src="assets/profile.jpg"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Pavithran+Dayanithi&background=00f3ff&color=050505&size=512&bold=true'"
+                        alt="Pavithran Dayanithi" class="profile-pic">
+                </div>
+                <h1 class="hero-name">PAVITHRAN DAYANITHI</h1>
+                <h2 class="hero-designation">B.E. MECHANICAL ENGINEERING</h2>
+                <h3 class="hero-aspiration">ASPIRING <span class="highlight">AUTOMATION ENGINEER</span></h3>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section">
+            <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+            <div class="skills-grid">
+                <!-- Skill 1: AutoCAD -->
+                <div class="skill-card" data-aos="fade-up" data-delay="100">
+                    <div class="icon-container">
+                        <ion-icon name="cube-outline"></ion-icon>
+                    </div>
+                    <h3>AutoCAD</h3>
+                </div>
+                <!-- Skill 2: Ansys -->
+                <div class="skill-card" data-aos="fade-up" data-delay="200">
+                    <div class="icon-container">
+                        <ion-icon name="analytics-outline"></ion-icon>
+                    </div>
+                    <h3>Ansys</h3>
+                </div>
+                <!-- Skill 3: Solidworks -->
+                <div class="skill-card" data-aos="fade-up" data-delay="300">
+                    <div class="icon-container">
+                        <ion-icon name="construct-outline"></ion-icon>
+                    </div>
+                    <h3>Solidworks</h3>
+                </div>
+                <!-- Skill 4: Hyper Mesh -->
+                <div class="skill-card" data-aos="fade-up" data-delay="400">
+                    <div class="icon-container">
+                        <ion-icon name="grid-outline"></ion-icon>
+                    </div>
+                    <h3>HyperMesh</h3>
+                </div>
+                <!-- Skill 5: Catia -->
+                <div class="skill-card" data-aos="fade-up" data-delay="500">
+                    <div class="icon-container">
+                        <ion-icon name="car-sport-outline"></ion-icon>
+                    </div>
+                    <h3>Catia</h3>
+                </div>
+                <!-- Skill 6: Leadership -->
+                <div class="skill-card" data-aos="fade-up" data-delay="600">
+                    <div class="icon-container">
+                        <ion-icon name="people-outline"></ion-icon>
+                    </div>
+                    <h3>Leadership</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Section -->
+        <section id="projects" class="section">
+            <h2 class="section-title" data-aos="fade-up">Projects</h2>
+            <div class="projects-container">
+                <!-- Main Project -->
+                <div class="project-card main-project" data-aos="zoom-in">
+                    <div class="project-badge">Main Project</div>
+                    <div class="project-content">
+                        <h3>Smart Sivakasi Fireworks Making Machine Automation</h3>
+                        <p class="tech-stack">IoT & Automation</p>
+                        <p class="project-desc">A comprehensive automation solution for the fireworks industry
+                            incorporating IoT for monitoring and control.</p>
+                    </div>
+                </div>
+
+                <!-- Mini Project -->
+                <div class="project-card mini-project" data-aos="zoom-in" data-delay="200">
+                    <div class="project-badge">Mini Project</div>
+                    <div class="project-content">
+                        <h3>Smart Radar System</h3>
+                        <p class="tech-stack">IoT & Processing</p>
+                        <p class="project-desc">An advanced radar system with unique processing capabilities for object
+                            detection and tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            <div class="contact-container" data-aos="fade-up">
+                <a href="tel:+919080194078" class="contact-item">
+                    <ion-icon name="call-outline"></ion-icon>
+                    <span>9080194078</span>
+                </a>
+                <a href="sms:+919080194078" class="contact-item">
+                    <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+                    <span>Send SMS</span>
+                </a>
+                <a href="mailto:pavithrandayanithi413@gmail.com" class="contact-item">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <span>Email Me</span>
+                </a>
+                <a href="https://www.linkedin.com/in/pavithrand07" target="_blank" class="contact-item">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                    <span>LinkedIn</span>
+                </a>
+                <!-- Resume Box -->
+                <a href="assets/resume.pdf" target="_blank" class="contact-item resume-btn"
+                    onclick="notifyResumeView()">
+                    <ion-icon name="document-text-outline"></ion-icon>
+                    <span>View My Resume</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Pavithran Dayanithi. All Rights Reserved.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
