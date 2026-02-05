@@ -1,5 +1,6 @@
 // Setup Canvas
-const canvas = document.getElementById('bg-canvas');
+const canvas = document.
+    getElementById('bg-canvas');
 const ctx = canvas.getContext('2d');
 
 let width, height;
@@ -327,6 +328,170 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); entry.target.style.opacity = "1"; entry.target.style.transform = "translateY(0)"; } });
 });
 document.querySelectorAll('[data-aos]').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+
+
+// --- CHAT WIDGET LOGIC ---
+
+const chatFab = document.getElementById('chat-fab');
+const chatWindow = document.getElementById('chat-window');
+const closeChatBtn = document.getElementById('close-chat');
+const chatInput = document.getElementById('chat-input');
+const sendBtn = document.getElementById('send-btn');
+const chatMessages = document.getElementById('chat-messages');
+
+// Toggle Chat
+function toggleChat() {
+    chatWindow.classList.toggle('hidden');
+    if (!chatWindow.classList.contains('hidden')) {
+        chatInput.focus();
+    }
+}
+
+if (chatFab) chatFab.addEventListener('click', toggleChat);
+if (closeChatBtn) closeChatBtn.addEventListener('click', toggleChat);
+
+// Message Handling
+function addMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message', sender === 'user' ? 'user-message' : 'ai-message');
+
+    // Add content
+    const contentDiv = document.createElement('div');
+    contentDiv.classList.add('message-content');
+    contentDiv.textContent = text;
+
+    messageDiv.appendChild(contentDiv);
+    chatMessages.appendChild(messageDiv);
+
+    // Scroll to bottom
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function handleSend() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // User Message
+    addMessage(text, 'user');
+    chatInput.value = '';
+
+    // Simulate AI Processing
+    setTimeout(() => {
+        simulateAIResponse(text);
+    }, 1000);
+}
+
+if (sendBtn) sendBtn.addEventListener('click', handleSend);
+if (chatInput) {
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSend();
+    });
+}
+
+// --- GROQ API INTEGRATION ---
+const GROQ_API_KEY = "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"; // 🔴 PASTE YOUR API KEY HERE
+
+async function simulateAIResponse(userText) {
+    // Defines the AI Persona
+    const systemPrompt = `
+    You are a private internal AI assistant for Pavithran Dayanithi's portfolio.
+    Tone: Concise, technical, and "Iron Man" jarvis-like but professional.
+    
+    CORE DETAILS:
+    - Name: PAVITHRAN DAYANITHI
+    - Current Status: Pursuing final year B.E. Mechanical Engineering.
+    - Career Objective: Aspiring Industrial Automation Engineer focused on sustainable and innovative solutions.
+
+    ACADEMICS:
+    - Degree: B.E (Mechanical)
+    - Key Subjects: Heat and Mass Transfer, Thermodynamics, Thermal Engineering, Theory of Machines, Fluid Mechanics.
+    
+    AREAS OF INTEREST:
+    - Field: AUTOMATION
+    - Technical Knowledge: AUTOCAD, SOLIDWORKS, ANSYS, HYPERMESH, MECHANICAL AUTOMATION.
+
+    PROJECTS:
+    1. SMART RADAR USING IOT (Mini Project) - Advanced radar system with unique processing.
+    2. SMART SIVAKASI FIRE CRACKERS MAKING AUTOMATION USING IOT (Main Project) - Comprehensive automation for fireworks industry.
+
+    EXPERIENCE (INTERNSHIPS & TRAINING):
+    - Intern: M.V. ENGINEERING (31.7.24 - 10.8.24)
+    - Intern: VENTURA TOOLING (1.7.25 - 18.7.25)
+    - Implant Training: NLC INDIA LIMITED (24.6.24 - 29.6.24)
+
+    WORKSHOPS:
+    - IC Engines & EVs (IIT Madras)
+    - Product Design & Development (TPGIT)
+    - Hydrogen-Material Interactions & AI (VIT Vellore)
+    - AI/ML in Hydrogen-Materials & Laser Innovations (VIT Vellore)
+
+    ACHIEVEMENTS:
+    - Shortlisted in MSME IDEA HACKATHON 5.0
+    - Participated in SMART INDIA HACKATHON (2025)
+    - Papers Presented: VANET Technology (Anna Univ), Self Healing Hyperloop (GCE Bargur)
+    - Winner: Arduino Uno Based Radar System (National Skill Development Competition)
+    - Exhibited Senior Project at Nan Mudhalvan Trade Centre, Chennai.
+
+    EXTRACURRICULAR: 
+    - Chess, Shuttle.
+
+    CONTACT:
+    - Phone: +91 9080194078
+    - Email: pavithrandayanithi413@gmail.com
+    - LinkedIn: linkedin.com/in/pavithrand07
+    - GitHub/Portfolio: portfolio-pavithran-dayanithi-fo1o.vercel.app
+
+    INSTRUCTIONS:
+    - You are an expert AI assistant with broad knowledge.
+    - PRIMARY GOAL: Promote Pavithran's portfolio and skills.
+    - If the user asks about Pavithran, use the provided data strictly.
+    - If the user asks GENERAL questions (e.g., "What is IOT?", "Write a code", "Explain Quantum Physics"), answer them helpfully and intelligently.
+    - Always maintain the professional "Iron Man/Jarvis" tone.
+    `;
+
+    // Check for placeholder key
+    if (GROQ_API_KEY === "gsk_..." || GROQ_API_KEY === "YOUR_GROQ_API_KEY_HERE") {
+        addMessage("⚠️ Configuration Error: Please paste your real Groq API Key in main.js (Line 392).", 'ai');
+        return;
+    }
+
+    try {
+        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${GROQ_API_KEY}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                messages: [
+                    { role: "system", content: systemPrompt },
+                    { role: "user", content: userText }
+                ],
+                model: "llama-3.3-70b-versatile", // Updated to latest supported model
+                temperature: 0.7
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error?.message || `API Error: ${response.status}`);
+        }
+
+        const aiMessage = data.choices[0].message.content;
+
+        addMessage(aiMessage, 'ai');
+
+        // Play Sound
+        if (typeof playHologramSound === 'function') {
+            playHologramSound();
+        }
+
+    } catch (error) {
+        console.error("Groq Connection Error:", error);
+        addMessage(`⚠️ System Offline: ${error.message}`, 'ai');
+    }
+}
 
 resize();
 animate();

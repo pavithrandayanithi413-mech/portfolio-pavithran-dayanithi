@@ -164,6 +164,41 @@
         </section>
     </main>
 
+    <!-- Chat Widget -->
+    <div class="chat-widget-container">
+        <!-- Floating Action Button -->
+        <button id="chat-fab" class="chat-fab">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chat-window" class="chat-window hidden">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <ion-icon name="hardware-chip-outline"></ion-icon>
+                    <span>AI Assistant</span>
+                </div>
+                <button id="close-chat" class="close-chat-btn">
+                    <ion-icon name="close-outline"></ion-icon>
+                </button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <!-- Messages will appear here -->
+                <div class="message ai-message">
+                    <div class="message-content">
+                        Hello! I'm your private AI assistant. How can I help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+                <button id="send-btn">
+                    <ion-icon name="send-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <p>&copy; 2024 Pavithran Dayanithi. All Rights Reserved.</p>
     </footer>
