@@ -351,17 +351,76 @@ if (chatFab) chatFab.addEventListener('click', toggleChat);
 if (closeChatBtn) closeChatBtn.addEventListener('click', toggleChat);
 
 // Message Handling
+const ROBOT_SVG_CONTENT = `
+<svg class="robot-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- Floating Head Group -->
+    <g class="cute-robot-head">
+        <!-- Antenna -->
+        <g class="antenna">
+            <line x1="50" y1="25" x2="50" y2="10" stroke="#e0e0e0" stroke-width="3" />
+            <circle cx="50" cy="10" r="4" fill="#ff4d4d">
+                <animate attributeName="opacity" values="1;0.5;1" dur="1.5s" repeatCount="indefinite" />
+            </circle>
+        </g>
+        <!-- Head Case -->
+        <rect x="20" y="25" width="60" height="50" rx="15" fill="#f5f5f5" stroke="#00f3ff" stroke-width="2" />
+        <!-- Face Screen -->
+        <rect x="25" y="32" width="50" height="36" rx="10" fill="#111" />
+        <!-- Eyes -->
+        <g class="cute-eyes">
+            <ellipse cx="38" cy="48" rx="7" ry="9" fill="#00f3ff">
+                <animate attributeName="ry" values="9;0.5;9" dur="4s" repeatCount="indefinite" begin="0s" />
+            </ellipse>
+            <ellipse cx="62" cy="48" rx="7" ry="9" fill="#00f3ff">
+                 <animate attributeName="ry" values="9;0.5;9" dur="4s" repeatCount="indefinite" begin="0s" />
+            </ellipse>
+            <circle cx="41" cy="45" r="2" fill="#fff" opacity="0.8" />
+            <circle cx="65" cy="45" r="2" fill="#fff" opacity="0.8" />
+        </g>
+        <!-- Cheeks -->
+        <circle cx="30" cy="60" r="3" fill="#ff69b4" opacity="0.4" />
+        <circle cx="70" cy="60" r="3" fill="#ff69b4" opacity="0.4" />
+        <!-- Mouth -->
+        <path d="M 45 62 Q 50 65 55 62" stroke="#00f3ff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8" />
+    </g>
+</svg>`;
+
 function addMessage(text, sender) {
-    const messageDiv = document.createElement('div');
-    messageDiv.classList.add('message', sender === 'user' ? 'user-message' : 'ai-message');
+    const mainContainer = document.createElement('div');
 
-    // Add content
-    const contentDiv = document.createElement('div');
-    contentDiv.classList.add('message-content');
-    contentDiv.textContent = text;
+    if (sender === 'ai') {
+        mainContainer.classList.add('ai-msg-container');
 
-    messageDiv.appendChild(contentDiv);
-    chatMessages.appendChild(messageDiv);
+        // Avatar
+        const avatar = document.createElement('div');
+        avatar.className = 'ai-avatar';
+        avatar.innerHTML = ROBOT_SVG_CONTENT;
+        mainContainer.appendChild(avatar);
+
+        // Message Bubble
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', 'ai-message');
+
+        const contentDiv = document.createElement('div');
+        contentDiv.classList.add('message-content');
+        contentDiv.textContent = text;
+
+        messageDiv.appendChild(contentDiv);
+        mainContainer.appendChild(messageDiv);
+
+        chatMessages.appendChild(mainContainer);
+    } else {
+        // User Message
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', 'user-message');
+
+        const contentDiv = document.createElement('div');
+        contentDiv.classList.add('message-content');
+        contentDiv.textContent = text;
+
+        messageDiv.appendChild(contentDiv);
+        chatMessages.appendChild(messageDiv);
+    }
 
     // Scroll to bottom
     chatMessages.scrollTop = chatMessages.scrollHeight;

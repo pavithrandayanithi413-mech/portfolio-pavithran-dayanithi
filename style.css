@@ -473,8 +473,8 @@ footer {
 }
 
 .chat-fab {
-    width: 65px;
-    height: 65px;
+    width: 75px;
+    height: 75px;
     border-radius: 50%;
     background: var(--primary-color);
     border: none;
@@ -556,6 +556,137 @@ footer {
     color: var(--primary-color);
     font-family: var(--font-heading);
     font-weight: 700;
+}
+
+/* Robot Logo Styles */
+.robot-icon-container {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.robot-icon-container:hover {
+    transform: scale(1.1);
+}
+
+
+
+/* Cute Robot Styles */
+.cute-robot-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px var(--primary-color));
+    overflow: visible;
+    animation: glow-pulse 3s infinite alternate;
+}
+
+@keyframes glow-pulse {
+    from {
+        filter: drop-shadow(0 0 2px var(--primary-color));
+    }
+
+    to {
+        filter: drop-shadow(0 0 10px var(--primary-color)) drop-shadow(0 0 5px #fff);
+    }
+}
+
+.robot-float {
+    animation: floating 3s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* Blinking Animation */
+.eye-blink {
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    96%,
+    100% {
+        ry: 8;
+    }
+
+    98% {
+        ry: 0.5;
+    }
+}
+
+/* Floating Animation */
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.chat-fab svg {
+    width: 50px;
+    height: 50px;
+    /* Increased size */
+}
+
+
+
+/* Adjustments for different containers */
+.robot-icon-container:hover .cute-robot-svg {
+    transform: scale(1.1);
+    transition: transform 0.3s;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .robot-icon-container {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* AI Message Avatar */
+.ai-msg-container {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    max-width: 85%;
+    /* Adjust max-width to fit avatar */
+}
+
+.ai-avatar {
+    width: 35px;
+    height: 35px;
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--primary-color);
+    border-radius: 50%;
+    padding: 5px;
+    flex-shrink: 0;
+    margin-top: 5px;
+    /* Align with top of message box */
+}
+
+.ai-avatar .robot-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Overwrite old ai-message styles for flex layout */
+.ai-message {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+    border-bottom-left-radius: 2px;
+    margin-left: 0;
+    /* Verify this doesn't break alignment */
 }
 
 .close-chat-btn {
@@ -660,10 +791,84 @@ footer {
     }
 }
 
-@media (max-width: 480px) {
+/* Responsive Design */
+@media (max-width: 768px) {
+    .chat-widget-container {
+        /* On mobile, container just holds the FAB, window is separate fixed */
+        bottom: 0;
+        right: 0;
+        width: auto;
+        height: auto;
+    }
+
     .chat-window {
-        width: 90%;
-        bottom: 90px;
-        right: 5%;
+        position: fixed;
+        /* Fixed to viewport, not container */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100dvh;
+        /* Dynamic Viewport Height for mobile browsers */
+        bottom: auto;
+        right: auto;
+        border-radius: 0;
+        border: none;
+        background: rgba(0, 0, 0, 0.98);
+        /* Solid background */
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chat-window.hidden {
+        transform: translateY(100%);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .chat-fab {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        z-index: 10000;
+        /* Above everything */
+    }
+
+    .chat-header {
+        padding: 1rem;
+        background: rgba(0, 243, 255, 0.05);
+    }
+
+    .chat-messages {
+        padding-bottom: 20px;
+    }
+
+    .chat-input-area {
+        background: #050505;
+        padding: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-fab {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .chat-messages {
+        padding-bottom: 80px;
+        /* Space for input area */
+    }
+
+    .chat-input-area {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: #000;
+        padding-bottom: 20px;
+        /* Safety for notch/home bar */
     }
 }
